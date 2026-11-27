@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>计数测试</title>
+<style>body{font-family:sans-serif;text-align:center;padding:60px 20px;background:#fff7e8}h1{color:#e85430}.num{font-size:48px;font-weight:bold}</style>
+</head>
+<body>
+<h1>计数测试</h1>
+<p>这个页面只用来测试浏览量计数，刷新一次，数字应该加 1。</p>
+<p>全站浏览量：<span class="num" id="count">…</span></p>
+<p id="note"></p>
+<script>
+const KEY='qingchun-shijie-test';
+const today=new Date().toISOString().slice(0,10);
+const seen=localStorage.getItem('counted-'+today);
+const url=seen
+  ? 'https://countapi.mileshilliard.com/api/v1/get/'+KEY
+  : 'https://countapi.mileshilliard.com/api/v1/hit/'+KEY;
+fetch(url).then(r=>r.json()).then(d=>{
+  document.getElementById('count').textContent=d.value;
+  if(!seen) localStorage.setItem('counted-'+today,'1');
+  document.getElementById('note').textContent = seen ? '今天你已经计过一次了，只显示数字，不重复加。' : '今天第一次打开，已记 1 次。';
+}).catch(e=>{
+  document.getElementById('count').textContent='计数服务连不上';
+  document.getElementById('note').textContent='计数接口没连上，页面本身没问题。';
+});
+</script>
+</body>
+</html>
